@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>login form</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Poppins sans-serif;
+        }
+        body{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #131921;
+            background-image: url("Amazonweb/Background login.jpeg");
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+            padding: 16px;
+        }
+        .wraper{
+            width: 420px;
+            max-width: 90vw;
+            background: transparent;
+            border: 2px solid rgba(255, 255, 255, 2);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 0 10px rgba(0, 0, 0, .2);
+            color: #fff;
+            border-radius: 10px;
+            padding: 30px 40px;
+        }
+        @media (max-width: 480px){
+            .wraper{
+                padding: 24px 22px;
+            }
+            .wraper h1{
+                font-size: 28px;
+            }
+        }
+        .wraper h1{
+            font-size: 36px;
+            text-align: center ;
+        }
+        .wraper .input-box{
+            width: 100%;
+            height: 50px;
+            margin: 30px 0;
+        }
+        .input-box input{
+            width: 100%;
+            height: 100%;
+            background: transparent;
+            border: none;
+            outline: none;
+            border: 2px solid rgba(255, 255, 255, 2);
+            border-radius: 40px;
+            font-size: 16px;
+            color: #fff;
+            padding: 20px 45px 20px 20px;
+        }
+        .input-box input::placeholder{
+            color: #fff;
+        }
+        .wraper .Remember-forget{
+            display: flex;
+            justify-content: space-between;
+            font-size: 14.5px;
+            margin: 15px 0 15px;
+        }
+        .Remember-forget label input{
+            accent-color: #fff;
+            margin-right: 3px;
+        }
+        .Remember-forget a{
+            color: #fff;
+            text-decoration: none;
+        }
+        .Remember-forget a:hover{
+            text-decoration: underline;
+        }
+        .wraper .btn{
+            width: 100%;
+            height: 45px;
+            background: #fff;
+            border: none;
+            outline: none;
+            border-radius: 40px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, .1);
+            cursor: pointer;
+            font-size: 16px;
+            color: #333;
+            font-weight: 600;
+        }
+        .wraper .Register-link{
+            font-size: 14.5px;
+            text-align: center;
+            margin: 20px 0 15px;
+        }
+        .Register-link p a{
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .Register-link p a:hover{
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="wraper">
+        <form id="login-form">
+        <h1>login</h1>
+        <div class="input-box">
+            <input type="text" id="username" placeholder="Username" required>
+        </div>
+        <div class="input-box">
+            <input type="password" id="password" placeholder="password" required>
+        </div>
+        <div class="Remember-forget">
+            <label><input type="checkbox">Remember me</label>
+            <a href="#">forget password</a>
+        </div>
+        <button type="button" class="btn" id="login-button">Login</button>
+        <div class="Register-link">
+            <p>Don't have an Account?
+            <a href="#">Register</a></p>
+        </div>
+        <p id="message" style="text-align: center; margin-top: 10px; font-weight: bold; font-size: large; "></p>
+    </form>
+    </div>
+     <script>
+        document.getElementById('login-button').addEventListener('click', () => {
+        const username = document.getElementById('username').value;
+        const password = document.getElementById('password').value;
+    
+        if (username && password) {
+            // Display a success message
+            document.getElementById('message').textContent = 'Your Account is active!';
+            document.getElementById('message').style.color ="green"
+        } else {
+            // Display an error message if fields are empty
+            document.getElementById('message').textContent = 'Please fill out all fields.';
+            document.getElementById('message').style.color = 'red';
+        }
+    });
+     </script>
+</body>
+</html>

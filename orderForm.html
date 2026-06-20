@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>orderForm</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            font-family: poppins, sans-serif;
+            box-sizing: border-box;
+        }
+        body{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #131921;
+            background-image: url("Amazonweb/Background login.jpeg");
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+            padding: 16px;
+        }
+        .order-box{
+            width: 420px;
+            max-width: 90vw;
+            background: transparent;
+            border: 2px solid rgba(255, 255, 255, 2);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 0 10px rgba(0, 0, 0, .2);
+            color: #fff;
+            border-radius: 10px;
+            padding: 30px 40px;
+        }
+        @media (max-width: 480px){
+            .order-box{
+                padding: 24px 22px;
+            }
+        }
+         h1{
+            font-size: 36px;
+            text-align: center ;
+        }
+        .product{
+            width: 100%;
+            height: 50px;
+            margin: 30px 0;
+        }
+        .product input{
+            width: 100%;
+            height: 100%;
+            background: transparent;
+            border: none;
+            outline: none;
+            border: 2px solid rgba(255, 255, 255, 2);
+            border-radius: 40px;
+            font-size: 16px;
+            color: #fff;
+            padding: 20px;
+        }
+        .product input::placeholder{
+            color: black;
+        }
+        .location input{
+            width: 100%;
+            height: 100%;
+            background: transparent;
+            border: 2px solid rgba(255, 255, 255, 2);
+            border-radius: 40px;
+            font-size: 16px;
+            color: black;
+            padding: 20px;
+        }
+        .location input::placeholder{
+            color: black;
+        }
+        .Payment input{
+            width: 100%;
+            height: 100%;
+            background: transparent;
+            border: 2px solid rgba(255, 255, 255, 2);
+            border-radius: 40px;
+            font-size: 16px;
+            color: black;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        .Payment input::placeholder{
+            color: black;
+        }
+        .btn{
+            width: 100%;
+            height: 45px;
+            background: #fff;
+            border: none;
+            outline: none;
+            border-radius: 40px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, .1);
+            cursor: pointer;
+            font-size: 16px;
+            color: #333;
+            font-weight: 600;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="order-box">
+        <h2>Order Form</h2>
+        <div class="product">
+            <input type="text" id="product name" placeholder="product Name" required>
+        </div>
+        <div class="location">
+        <input  type="text"  id="location" placeholder="location Name"required>
+    </div>
+    <div class="Payment">
+        <input  type="text"   id="laocation" placeholder="Payment Method"required>
+    </div>
+    <button type="button" class="btn" id="Submit-button">Submit</button>
+    <p id="message" style="text-align: center; margin-top: 10px; font-weight: bold; font-size: large; "></p>
+    </div>
+    <!-- script -->
+     <script>
+         document.getElementById('Submit-button').addEventListener('click', () => {
+        const product = document.getElementById('product name').value;
+        const select = document.getElementById('location').value;
+    
+        if (product && select) {
+            // Display a success message
+            document.getElementById('message').textContent = 'Your Order is placed!';
+            document.getElementById('message').style.color ="green"
+        } else {
+            // Display an error message if fields are empty
+            document.getElementById('message').textContent = 'Please fill out all fields.';
+            document.getElementById('message').style.color = 'red';
+        }
+    });
+     </script>
+</body>
+</html>
